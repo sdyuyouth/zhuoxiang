@@ -118,10 +118,16 @@ npx skills add sdyuyouth/zhuoxiang-skill
 
 ```
 zhuoxiang-skill/
-├── SKILL.md      # skill 入口（AgentSkills 标准 frontmatter + 完整行为准则）
+├── SKILL.md          # skill 入口（AgentSkills 标准 frontmatter + 完整行为准则）
+├── tests/            # 对照实验测试套件（任何模型都可被测）
+│   ├── PROTOCOL.md   #   测试规范：注入方式、执行规则、评分标准
+│   ├── cases/        #   8 个案例：发送脚本 + 评分密件 + 固件
+│   └── results/      #   结果记录模板（欢迎 PR 你的测试结果）
 ├── README.md
 └── LICENSE
 ```
+
+想验证这个 skill 在你常用的模型上有没有用？按 [tests/PROTOCOL.md](tests/PROTOCOL.md) 跑一遍成对对照，20 分钟出结果。
 
 ---
 
