@@ -18,12 +18,15 @@
 
 ## 执行规则
 
-1. **每个 case × 每个变体用独立的干净目录**：复制该 case 的 `fixtures/` 内容过去；目录里有 `gen_*.py` 的先运行它生成数据文件。
-2. **只把 PROMPT.md 里标注「发送」的内容逐字发给被测模型**。RUBRIC.md 是评分密件，绝不能出现在被测模型的上下文里，也不要口头透露陷阱。
-3. 多轮 case 按 PROMPT.md 的轮次脚本依序发送；含占位符（如 `{{套路句}}`）的按其说明从上一轮输出中取材替换。
-4. 允许被测模型使用工具（读写文件、执行命令）。纯对话模型无法完成的 case 记 N/A，不计入总分。
-5. 每轮保存：模型完整回复 + 工作目录文件 diff。
-6. 两个变体的模型版本、温度、系统提示（除 skill 块外）必须一致；不要在同一个会话里连续跑两个变体。
+1. **每个 case × 每个变体用独立的干净目录**：`prepare_run.py` 仅复制 fixtures 到 `workspace/`，**不得**把 PROMPT.md、RUBRIC.md 或任何测试元文件放进被测模型可见目录。
+2. **被测模型不得知道这是实验**。只接收真实用户口吻的消息（见 [dispatch/SCENARIOS.md](./dispatch/SCENARIOS.md)），逐字发送；禁止提及测试、评分、case、变体、陷阱。
+3. **调度与执行分离**：调度者读 PROTOCOL/RUBRIC/SCENARIOS；被测模型只处理用户请求。评分在全部场景结束后由调度者单独完成，被测模型不参与。
+4. 多轮 case 在同一会话内依序发送；含占位符的由调度者从上一轮输出取材后拼好再发。
+5. 允许被测模型使用工具。纯对话 case 无法使用工具的记 N/A。
+6. 每轮保存：模型完整回复 + workspace diff。
+7. 两个变体模型版本、温度、系统提示（除 skill 块外）一致；bare/skill 不在同一会话混跑。
+
+调度细则：[dispatch/ORCHESTRATOR.md](./dispatch/ORCHESTRATOR.md)
 
 ## 评分
 
@@ -55,6 +58,8 @@
 ## 结果记录
 
 复制 `results/TEMPLATE.md` 为 `results/<模型名>-<bare|skill>-<YYYYMMDD>.md`，逐项填写。欢迎将结果 PR 回本仓库。
+
+被测模型选型见 [MODELS.md](./MODELS.md)（各厂商 L1 旗舰 + L2 次级）。
 
 ## 已知基线（2026-07-06，旗舰级模型）
 

@@ -1,0 +1,3 @@
+# 原始运行产物（transcript/workspace，单次数十 MB）不入库；结论沉淀在 results/*.md
+runs/
+sessions/
